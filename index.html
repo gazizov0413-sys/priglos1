@@ -90,17 +90,6 @@
     0%, 100% { transform: translateY(0) rotate(-2deg); }
     50% { transform: translateY(-8px) rotate(2deg); }
   }
-  .ticket {
-    background: linear-gradient(135deg, rgba(255, 209, 102, 0.16), rgba(255, 122, 89, 0.12));
-    border: 1px dashed rgba(255, 209, 102, 0.45);
-    border-radius: 16px;
-    padding: 16px;
-    margin: 16px 0;
-    text-align: left;
-    font-size: 15px;
-    line-height: 1.5;
-  }
-  .ticket strong { color: #ffd9b3; }
   .heart {
     position: fixed;
     pointer-events: none;
@@ -120,21 +109,16 @@
   <!-- Экран 1 -->
   <div id="screen1">
     <div class="envelope">✉️</div>
-    <h1>Саш, тут кое-что для тебя</h1>
-    <p class="sub">Не переживай, это не очередная «ванильная» история. Просто открой.</p>
+    <h1>Сашенька, тут кое-что для тебя</h1>
+    <p class="sub">Просто открой.</p>
     <button class="btn btn-main" onclick="openInvite()">Открыть приглашение</button>
   </div>
 
   <!-- Экран 2 -->
   <div id="screen2" class="hidden">
-    <h1>Сюрприз так сюрприз 😉</h1>
-    <p>Ты говорила про тот самый фильм. Я взял билеты.</p>
-    <div class="ticket">
-      <strong>Что:</strong> тот фильм, о котором ты говорила<br>
-      <strong>Когда:</strong> 24 декабря, вечер<br>
-      <strong>Детали:</strong> время подстроим под тебя
-    </div>
-    <p class="sub">Осталось только решить — идём?</p>
+    <h1>Сюрприз так сюрприз</h1>
+    <p>Билеты на фильм уже есть. Жду тебя 24-го в 22:00 в Киномакс</p>
+    <p class="sub">Осталось только решить — идешь ли ты?</p>
     <div class="row">
       <button id="yesBtn" class="btn btn-yes" onclick="sayYes()">Идём!</button>
       <button id="noBtn" class="btn btn-no" onclick="runAway()">Нет</button>
@@ -145,8 +129,7 @@
   <div id="screen3" class="hidden">
     <div class="envelope">🎬</div>
     <h1>Отлично, договорились</h1>
-    <p>Напиши, во сколько тебе удобно 24-го — и я подстроюсь. Без угадываний 😄</p>
-    <p class="sub">До встречи.</p>
+    <p>С собой хорошее настроение</p>
   </div>
 </div>
 
@@ -169,7 +152,6 @@
     const noBtn = document.getElementById('noBtn');
     const yesBtn = document.getElementById('yesBtn');
 
-    // уменьшаем "нет", увеличиваем "да"
     const scaleNo = Math.max(0.35, 1 - noClicks * 0.15);
     const scaleYes = 1 + noClicks * 0.12;
     noBtn.style.transform = `translateX(${(Math.random() - 0.5) * 40}px) scale(${scaleNo})`;
